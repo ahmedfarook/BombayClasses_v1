@@ -103,7 +103,7 @@ function generate() {
 
             <div class="receipt-total-banner">
                 <div>
-                    <div class="receipt-total-label">Total Fees Paid</div>
+                    <div class="receipt-total-label">Fees Paid</div>
                     <div class="receipt-total-sub">Received via ${mode}</div>
                 </div>
                 <div class="receipt-total-amount">₹${amount}/-</div>
