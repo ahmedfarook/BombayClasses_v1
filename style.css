@@ -1,46 +1,21 @@
-*,
-*::before,
-::after {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-/ ... existing code ... /
-/ Main Card /
-.container {
-box-sizing: border-box;
-max-width: 640px;
-margin: 0 auto;
-background: #ffffff;
-padding: 24px;
-border-radius: 16px;
-box-shadow: 0 10px 25px rgba(13, 36, 79, 0.08);
-border-top: 5px solid #0d244f;
-}
-/ ... existing code ... /
-/ Form Layout */
-.form-row {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 14px;
+/* =========================================================GLOBAL RESET & BASE STYLES========================================================= */*,*::before,*::after {box-sizing: border-box;margin: 0;padding: 0;}body {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;background: #f1f5f9;color: #1e293b;padding: 16px;line-height: 1.5;-webkit-font-smoothing: antialiased;}/* =========================================================TOAST NOTIFICATION (Non-blocking UI messages)========================================================= */.bcc-toast {position: fixed;top: 16px;right: 16px;z-index: 9999999;display: none;max-width: 300px;background: #0d244f;color: #ffffff;padding: 12px 16px;border-radius: 10px;border-left: 4px solid #eab308;box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);font-size: 14px;font-weight: 600;}.bcc-toast.error-toast {background: #b91c1c;border-left-color: #fca5a5;}/* =========================================================TOP NAVIGATION BAR========================================================= */.top-bar {max-width: 640px;margin: 0 auto 12px auto;display: flex;justify-content: flex-end;}.nav-btn {display: inline-flex;align-items: center;padding: 8px 16px;background: #0d244f;color: #ffffff;text-decoration: none;border-radius: 8px;font-size: 14px;font-weight: 600;border-bottom: 3px solid #eab308;transition: opacity 0.2s;}.nav-btn:hover {opacity: 0.9;}/* =========================================================MAIN CARD CONTAINER========================================================= */.container {box-sizing: border-box;max-width: 640px;width: 100%;margin: 0 auto;background: #ffffff;padding: 24px;border-radius: 16px;box-shadow: 0 10px 25px rgba(13, 36, 79, 0.08);border-top: 5px solid #0d244f;}/* =========================================================BRAND HEADER & LOGO========================================================= */.brand-header {text-align: center;margin-bottom: 16px;}.main-logo {max-width: 240px;width: 75%;height: auto;margin-bottom: 8px;display: inline-block;}.brand-address,.brand-contact {font-size: 13px;color: #475569;}.brand-contact {font-weight: 600;color: #0d244f;margin-top: 2px;}.divider {border: none;border-top: 1px solid #e2e8f0;margin: 16px 0;}.section-title {text-align: center;font-size: 20px;color: #0d244f;margin-bottom: 18px;letter-spacing: 0.5px;text-transform: uppercase;}/* =========================================================FORM LAYOUT & INPUTS========================================================= */.form-row {display: grid;grid-template-columns: 1fr 1fr;gap: 14px;}.form-group {margin-bottom: 14px;min-width: 0;}.autocomplete-wrapper {position: relative;}label {display: block;margin-bottom: 6px;font-size: 13px;font-weight: 600;color: #334155;}input,select {box-sizing: border-box;width: 100%;max-width: 100%;padding: 11px 12px;border-radius: 8px;border: 1.5px solid #cbd5e1;font-size: 16px; /* Prevents iOS auto-zoom */background: #ffffff;color: #0f172a;transition: border-color 0.2s, box-shadow 0.2s;}input:focus,select:focus {outline: none;border-color: #0d244f;box-shadow: 0 0 0 3px rgba(13, 36, 79, 0.12);}.error {border: 2px solid #dc2626 !important;background: #fef2f2;}/* =========================================================ACTION BUTTONS========================================================= */.btn-row {display: flex;gap: 10px;margin-top: 20px;}button {flex: 1;padding: 12px 14px;border: none;border-radius: 8px;font-size: 15px;font-weight: 600;cursor: pointer;transition: transform 0.1s, opacity 0.2s;}button:active {transform: scale(0.98);}.btn-primary {background: #0d244f;color: #ffffff;}.btn-gold {background: #eab308;color: #0d244f;}.btn-outline {background: #f1f5f9;color: #0d244f;border: 1.5px solid #cbd5e1;}/* =========================================================AUTOCOMPLETE DROPDOWN========================================================= */#studentSuggestions {position: absolute;top: 100%;left: 0;right: 0;background: #ffffff;border: 1.5px solid #0d244f;border-top: none;border-radius: 0 0 8px 8px;max-height: 200px;overflow-y: auto;z-index: 999999;display: none;box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);}#studentSuggestions div {padding: 10px 12px;cursor: pointer;border-bottom: 1px solid #f1f5f9;font-size: 14px;}#studentSuggestions div:hover {background: #f8fafc;}/* =========================================================PREMIUM RECEIPT DESIGN (Captured by html2canvas)========================================================= */.receipt {margin-top: 28px;padding: 8px;background: #ffffff;border-radius: 20px;border: 6px solid #0d244f;color: #0f172a;position: relative;overflow: hidden;}.receipt-top-accent {width: 56%;height: 14px;background: linear-gradient(90deg, #ca8a04, #eab308, #facc15, #eab308, #ca8a04);margin: -8px auto 0 auto;border-radius: 0 0 14px 14px;}.receipt-inner {border: 2px solid #d4a017;border-radius: 14px;padding: 18px 20px 18px 20px;background: #ffffff;margin-top: -6px;position: relative;overflow: hidden;}/* Decorative Gold Corner Ornaments */.receipt-corner {position: absolute;width: 14px;height: 14px;border-color: #eab308;border-style: solid;pointer-events: none;}.receipt-corner.tl {top: 8px;left: 8px;border-width: 2px 0 0 2px;border-top-left-radius: 4px;}.receipt-corner.tr {top: 8px;right: 8px;border-width: 2px 2px 0 0;border-top-right-radius: 4px;}.receipt-corner.bl {bottom: 8px;left: 8px;border-width: 0 0 2px 2px;border-bottom-left-radius: 4px;}.receipt-corner.br {bottom: 8px;right: 8px;border-width: 0 2px 2px 0;border-bottom-right-radius: 4px;}.receipt-logo {display: block;margin: 4px auto 8px auto;max-width: 220px;width: 74%;height: auto;}.receipt .center {text-align: center;}.receipt .small {font-size: 13px;color: #475569;line-height: 1.45;}.receipt .contact-line {font-weight: 600;color: #0d244f;margin-top: 2px;}/* Pill-Shaped Navy & Gold Title */.receipt-title-wrap {display: flex;align-items: center;justify-content: center;gap: 12px;margin: 16px 0;}.receipt-title-line-left {flex: 1;height: 1px;background: linear-gradient(90deg, transparent, #d4a017);}.receipt-title-line-right {flex: 1;height: 1px;background: linear-gradient(90deg, #d4a017, transparent);}.receipt-title {display: inline-block;font-size: 14px;font-weight: 800;color: #ffffff;background: #0d244f;border: 2px solid #eab308;padding: 5px 22px;border-radius: 999px;letter-spacing: 2px;}/* Date & PAID Badge Strip */.receipt-meta {display: flex;align-items: center;justify-content: space-between;font-size: 12px;padding: 0 4px;margin-bottom: 12px;color: #475569;}.receipt-meta b {color: #0d244f;}.receipt-meta-date {font-weight: 600;color: #1e293b;}.paid-badge {background: #dcfce7;color: #166534;border: 1px solid #86efac;font-size: 10px;font-weight: 800;padding: 2px 8px;border-radius: 999px;letter-spacing: 0.8px;}/* Details Box & Watermark */.receipt-details-box {background: #f8fafc;border: 1.5px solid #cbd5e1;border-radius: 12px;padding: 4px 16px;position: relative;overflow: hidden;}.receipt-watermark {position: absolute;inset: 0;display: flex;align-items: center;justify-content: center;pointer-events: none;opacity: 0.045;}.receipt-rows {position: relative;z-index: 1;}.receipt .line {display: flex;justify-content: space-between;align-items: center;padding: 10px 0;border-bottom: 1px solid #e2e8f0;font-size: 14px;gap: 12px;}.receipt .line:last-child {border-bottom: none;}.receipt .line b {color: #0d244f;font-weight: 700;}.receipt .line span {color: #0f172a;text-align: right;}.receipt-student-name {font-weight: 700;}.mode-badge {background: #eff6ff;color: #0d244f !important;border: 1px solid #bfdbfe;padding: 2px 10px;border-radius: 6px;font-size: 12px;font-weight: 700;}.receipt-note-val {color: #334155 !important;max-width: 62%;}/* Highlighted Total Paid Banner */.receipt-total-banner {background: linear-gradient(135deg, #0d244f 0%, #163570 100%);border-radius: 12px;padding: 12px 18px;margin-top: 12px;border-left: 5px solid #eab308;display: flex;align-items: center;justify-content: space-between;color: #ffffff;}.receipt-total-label {font-size: 10px;text-transform: uppercase;letter-spacing: 1.2px;color: #fde047;font-weight: 700;}.receipt-total-sub {font-size: 11px;color: #cbd5e1;}.receipt-total-amount {font-size: 22px;font-weight: 800;letter-spacing: 0.5px;color: #ffffff;}/* Received By Signatory */.receipt-sign-row {display: flex;justify-content: flex-end;margin-top: 18px;padding: 4px 4px 0 4px;}.receipt-sign-box {text-align: right;}.receipt-sign-name {font-size: 14px;font-weight: 700;font-style: italic;color: #0d244f;}.receipt-sign-line {height: 1px;width: 110px;background: #cbd5e1;margin: 3px 0 3px auto;}.receipt-sign-label {font-size: 10px;text-transform: uppercase;letter-spacing: 0.8px;color: #64748b;font-weight: 600;}/* Footer */.receipt-footer {display: flex;align-items: center;justify-content: center;gap: 10px;margin-top: 16px;padding-top: 12px;border-top: 1px dashed #e2e8f0;font-weight: 700;font-style: italic;color: #0d244f;font-size: 15px;}.footer-line {height: 1.5px;width: 42px;background: #e5c158;display: inline-block;}.footer-dot {width: 5px;height: 5px;border-radius: 50%;background: #eab308;display: inline-block;}.hidden {display: none;}/* =========================================================HISTORY & STUDENT MASTER TABLES========================================================= */.history-panel {margin-top: 20px;}.table-responsive {width: 100%;overflow-x: auto;-webkit-overflow-scrolling: touch;border-radius: 8px;border: 1px solid #e2e8f0;}table {width: 100%;border-collapse: collapse;font-size: 14px;min-width: 420px;}th,td {padding: 10px 12px;text-align: left;border-bottom: 1px solid #e2e8f0;}th {background: #0d244f;color: #ffffff;font-weight: 600;}tr:nth-child(even) {background: #f8fafc;}.icon-col {text-align: center;}.folder-icon {cursor: pointer;color: #0d244f;transition: transform 0.15s ease;}.folder-icon:hover {color: #eab308;transform: scale(1.15);}/* Action buttons inside Student Master table */td button {padding: 6px 10px;font-size: 13px;margin-right: 4px;background: #0d244f;color: #ffffff;}td button:last-child {background: #dc2626;}/* =========================================================MOBILE RESPONSIVE ADJUSTMENTS========================================================= */@media (max-width: 600px) {body {padding: 10px;}.container {
+    padding: 16px;
 }
 
-.form-group {
-margin-bottom: 14px;
-min-width: 0;
+.form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
 }
-/* ... existing code ... /
-input,
-select {
-box-sizing: border-box;
-width: 100%;
-max-width: 100%;
-padding: 11px 12px;
-border-radius: 8px;
-border: 1.5px solid #cbd5e1;
-font-size: 16px; / Prevents iOS auto-zoom /
-background: #fff;
-color: #0f172a;
-transition: border-color 0.2s, box-shadow 0.2s;
+
+.btn-row {
+    flex-direction: column;
 }
-/ ... existing code ... */
+
+.receipt-inner {
+    padding: 14px;
+}
+
+.receipt-total-amount {
+    font-size: 19px;
+}
+}
