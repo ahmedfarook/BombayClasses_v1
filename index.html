@@ -4,97 +4,106 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fees Receipt</title>
+    <title>Fees Receipt - Bombay Coaching Classes</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="script.js" defer></script>
 </head>
 
-<a href="https://bombayclasses-v1.pages.dev/student-master" target="_blank"
-   style="
-     display:inline-block;
-     padding:8px 12px;
-     background:#2563eb;
-     color:#fff;
-     text-decoration:none;
-     border-radius:6px;
-     margin-bottom:10px;
-   ">
-  Manage Students
-</a>
-
-
 <body>
+    <div class="top-bar">
+        <a href="student-master.html" target="_blank" class="nav-btn">
+            Manage Students
+        </a>
+    </div>
 
     <div class="container">
-        <h1 class="center">BOMBAY COACHING CLASSES</h1>
-        <div class="center small">G101, Ashiyana Complex, Adajan Patiya, Surat</div>
-        <div class="center small">Contact: 9819484931</div>
-        <hr>
-
-        <h2>Fees Receipt</h2>
-
-        <label>Student Name</label>
-        <div style="position: relative;">
-        <input type="text" id="studentname" autocomplete="off" />
-        <div id="studentSuggestions"></div>
+        <div class="brand-header">
+            <img src="logo.png" alt="Bombay Coaching Classes" class="main-logo">
+            <div class="brand-address">G101, Ashiyana Complex, Adajan Patiya, Surat</div>
+            <div class="brand-contact">Contact: 9819484931</div>
         </div>
 
-        <label>Amount (INR)</label>
-        <input type="number" id="amount">
+        <hr class="divider">
 
-        
-        <label>Payment For</label>
-        <select id="paymentfor">
-        <option value="None" selected>None</option>
-        <option value="1st Semester">1st Semester</option>
-        <option value="2nd Semester">2nd Semester</option>
-        <option value="1st Instalment">1st Instalment</option>
-        <option value="2nd Instalment">2nd Instalment</option>
-        <option value="3rd Instalment">3rd Instalment</option>
-        <option value="4th Instalment">4th Instalment</option>
-        <option value="Tuition Fees">Tuition Fees</option>
-        <option value="Exam Fees">Exam Fees</option>
-        </select>
+        <h2 class="section-title">Fees Receipt</h2>
 
-        <label>Std</label>
-        <input type="text" id="standard">
+        <div class="form-group">
+            <label for="studentname">Student Name</label>
+            <div class="autocomplete-wrapper">
+                <input type="text" id="studentname" placeholder="Type student name..." autocomplete="off" />
+                <div id="studentSuggestions"></div>
+            </div>
+        </div>
 
-        <label>Mode of Payment</label>
-        <select id="mode">
-            <option>Cash</option>
-            <option>UPI</option>
-            <option>Bank Transfer</option>
-            <option>Cheque</option>
-        </select>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="amount">Amount (INR)</label>
+                <input type="number" id="amount" placeholder="e.g. 2500">
+            </div>
 
-        <label>Received By</label>
-        <select id="receivedby">
-            <option value="Imran Sir" selected>Imran Sir</option>
-            <option value="Fatima Miss">Fatima Miss</option>
-            <option value="3rd Party">3rd Party</option>
-        </select>
+            <div class="form-group">
+                <label for="standard">Std</label>
+                <input type="text" id="standard" placeholder="e.g. 10">
+            </div>
+        </div>
 
-        <label>Note</label>
-        <input type="text" id="note" list="noteList">
-        <datalist id="noteList">
-        <option value="Full Payment Done">
-        </datalist>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="paymentfor">Payment For</label>
+                <select id="paymentfor">
+                    <option value="None" selected>None</option>
+                    <option value="1st Semester">1st Semester</option>
+                    <option value="2nd Semester">2nd Semester</option>
+                    <option value="1st Instalment">1st Instalment</option>
+                    <option value="2nd Instalment">2nd Instalment</option>
+                    <option value="3rd Instalment">3rd Instalment</option>
+                    <option value="4th Instalment">4th Instalment</option>
+                    <option value="Tuition Fees">Tuition Fees</option>
+                    <option value="Exam Fees">Exam Fees</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mode">Mode of Payment</label>
+                <select id="mode">
+                    <option>Cash</option>
+                    <option>UPI</option>
+                    <option>Bank Transfer</option>
+                    <option>Cheque</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="receivedby">Received By</label>
+                <select id="receivedby">
+                    <option value="Imran Sir" selected>Imran Sir</option>
+                    <option value="Fatima Miss">Fatima Miss</option>
+                    <option value="3rd Party">3rd Party</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="note">Note</label>
+                <input type="text" id="note" list="noteList" placeholder="Optional note...">
+                <datalist id="noteList">
+                    <option value="Full Payment Done">
+                </datalist>
+            </div>
+        </div>
 
         <div class="btn-row">
-            <button onclick="generate()">Generate</button>
-            <button id="jpgBtn" onclick="generateAndUploadJPG()">Download JPG</button>
-            <button onclick="openHistory()">History</button>
+            <button class="btn-primary" onclick="generate()">Generate</button>
+            <button id="jpgBtn" class="btn-gold" onclick="generateAndUploadJPG()">Download JPG</button>
+            <button class="btn-outline" onclick="openHistory()">History</button>
         </div>
 
-
         <div id="receipt" class="receipt hidden"></div>
-        <div id="historyPanel" style="margin-top:15px;"></div>
+        <div id="historyPanel" class="history-panel"></div>
     </div>
-    <table class="history-table">
-    
-        
 </body>
 
 </html>

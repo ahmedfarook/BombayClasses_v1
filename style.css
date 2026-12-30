@@ -1,145 +1,362 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f2f4f8;
-    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 16px;
+    line-height: 1.5;
 }
 
-.container {
-    max-width: 600px;
-    margin: auto;
-    background: #fff;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+/* Top Navigation Bar */
+.top-bar {
+    max-width: 640px;
+    margin: 0 auto 12px auto;
+    display: flex;
+    justify-content: flex-end;
 }
 
-.center {
-    text-align: center;
-}
-
-.small {
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: #0d244f;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
     font-size: 14px;
+    font-weight: 600;
+    border-bottom: 3px solid #eab308;
+    transition: opacity 0.2s;
 }
 
-h2 {
+.nav-btn:hover {
+    opacity: 0.9;
+}
+
+/* Main Card */
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(13, 36, 79, 0.08);
+    border-top: 5px solid #0d244f;
+}
+
+/* Brand Header & Logo */
+.brand-header {
     text-align: center;
+    margin-bottom: 16px;
+}
+
+.main-logo {
+    max-width: 240px;
+    width: 75%;
+    height: auto;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.brand-address,
+.brand-contact {
+    font-size: 13px;
+    color: #475569;
+}
+
+.brand-contact {
+    font-weight: 600;
+    color: #0d244f;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 16px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 20px;
+    color: #0d244f;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Form Layout */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.autocomplete-wrapper {
+    position: relative;
 }
 
 label {
     display: block;
-    margin-top: 10px;
-    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
 }
 
 input,
 select {
     width: 100%;
-    padding: 10px;
-    margin-top: 5px;
+    padding: 11px 12px;
     border-radius: 8px;
-    border: 1px solid #bbb;
+    border: 1.5px solid #cbd5e1;
+    font-size: 16px; /* Prevents iOS zoom */
+    background: #fff;
+    color: #0f172a;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #0d244f;
+    box-shadow: 0 0 0 3px rgba(13, 36, 79, 0.12);
 }
 
 .error {
-    border: 2px solid red !important;
-    background: #ffeaea;
+    border: 2px solid #dc2626 !important;
+    background: #fef2f2;
 }
 
+/* Buttons */
 .btn-row {
     display: flex;
-    margin-top: 15px;
+    gap: 10px;
+    margin-top: 20px;
 }
 
 button {
     flex: 1;
-    margin: 4px;
-    padding: 10px;
-    background: #111;
-    color: #fff;
+    padding: 12px 14px;
     border: none;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
 }
 
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: #0d244f;
+    color: #ffffff;
+}
+
+.btn-gold {
+    background: #eab308;
+    color: #0d244f;
+}
+
+.btn-outline {
+    background: #f1f5f9;
+    color: #0d244f;
+    border: 1.5px solid #cbd5e1;
+}
+
+/* Autocomplete Dropdown */
+#studentSuggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1.5px solid #0d244f;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 999999;
+    display: none;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+#studentSuggestions div {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+#studentSuggestions div:hover {
+    background: #f8fafc;
+}
+
+/* Receipt Design (Captured by html2canvas) */
 .receipt {
-    margin-top: 30px;
-    padding: 20px;
-    background: #fff;
+    margin-top: 28px;
+    padding: 24px;
+    background: #ffffff;
     border-radius: 12px;
-    border: 1px solid #ccc;
+    border: 2px solid #0d244f;
+    border-top: 8px solid #eab308;
+    color: #0f172a;
 }
 
-.title {
-    font-size: 22px;
-    font-weight: bold;
+.receipt-logo {
+    display: block;
+    margin: 0 auto 8px auto;
+    max-width: 210px;
+    width: 70%;
+    height: auto;
+}
+
+.receipt .center {
     text-align: center;
 }
 
-.line {
-    margin: 6px 0;
-    font-size: 15px;
+.receipt .small {
+    font-size: 13px;
+    color: #475569;
 }
 
-.history-card {
-    padding: 10px;
-    margin-top: 8px;
-    border-radius: 8px;
-    background: #fafafa;
-    border: 1px solid #ddd;
+.receipt-title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0d244f;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 6px;
+    border-radius: 6px;
+    margin: 14px 0;
+    letter-spacing: 1.5px;
+}
+
+.receipt hr {
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+    margin: 12px 0;
+}
+
+.receipt .line {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.receipt .line b {
+    color: #0d244f;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-weight: 700;
+    color: #0d244f;
+    font-size: 15px;
 }
 
 .hidden {
     display: none;
 }
 
+/* History & Student Master Tables */
+.history-panel {
+    margin-top: 20px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 420px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #0d244f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
 .icon-col {
     text-align: center;
-    border-left: none !important;
-    border-right: none !important;
 }
 
 .folder-icon {
     cursor: pointer;
-    color: #333;
-    transition: transform 0.15s ease, color 0.15s ease;
+    color: #0d244f;
+    transition: transform 0.15s ease;
 }
 
 .folder-icon:hover {
-    color: #000;
+    color: #eab308;
     transform: scale(1.15);
 }
 
-.receipt-title {
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
-    margin: 10px 0;
-    letter-spacing: 1px;
+/* Action buttons inside Student Master table */
+td button {
+    padding: 6px 10px;
+    font-size: 13px;
+    margin-right: 4px;
+    background: #0d244f;
+    color: #fff;
 }
 
-#studentSuggestions {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: white;
-  border: 1px solid #ccc;
-  max-height: 200px;
-  overflow-y: auto;
-  z-index: 999999;
-  display: none;
+td button:last-child {
+    background: #dc2626;
 }
 
-#studentSuggestions div {
-  padding: 8px 10px;
-  cursor: pointer;
-}
+/* Mobile Responsive Adjustments */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
 
-#studentSuggestions div:hover {
-  background: #f0f0f0;
-}
+    .container {
+        padding: 16px;
+    }
 
-input.default-grey {
-  color: #9ca3af; /* light grey */
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .btn-row {
+        flex-direction: column;
+    }
+
+    .receipt {
+        padding: 16px;
+    }
 }

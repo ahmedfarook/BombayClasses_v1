@@ -23,23 +23,23 @@ function generate() {
     let date = new Date().toLocaleDateString('en-GB');
 
     $("receipt").innerHTML = `
-        <div class="title">BOMBAY COACHING CLASSES</div>
+        <img src="logo.png" alt="Bombay Coaching Classes" class="receipt-logo">
         <div class="center small">G101, Ashiyana Complex, Adajan Patiya, Surat</div>
         <div class="center small">Contact: 9819484931</div>
         <div class="receipt-title">FEES RECEIPT</div>
-        <hr>
-        <div class="line"><b>Date:</b> ${date}</div>
-        <div class="line"><b>Student:</b> ${$("studentname").value}</div>
-        <div class="line"><b>Standard:</b> ${$("standard").value}</div>
-        <div class="line"><b>Payment For:</b> ${$("paymentfor").value}</div>
-        <div class="line"><b>Amount:</b> ₹${$("amount").value}</div>
-        <div class="line"><b>Mode:</b> ${$("mode").value}</div>
-        <div class="line"><b>Received By:</b> ${$("receivedby").value}</div>
-        <div class="line"><b>Note:</b> ${$("note").value}</div>
-        <br><b>Thank you!</b>
+        <div class="line"><b>Date:</b> <span>${date}</span></div>
+        <div class="line"><b>Student:</b> <span>${$("studentname").value}</span></div>
+        <div class="line"><b>Standard:</b> <span>${$("standard").value}</span></div>
+        <div class="line"><b>Payment For:</b> <span>${$("paymentfor").value}</span></div>
+        <div class="line"><b>Amount:</b> <span><b>₹${$("amount").value}</b></span></div>
+        <div class="line"><b>Mode:</b> <span>${$("mode").value}</span></div>
+        <div class="line"><b>Received By:</b> <span>${$("receivedby").value}</span></div>
+        <div class="line"><b>Note:</b> <span>${$("note").value || "-"}</span></div>
+        <div class="receipt-footer">Thank you!</div>
     `;
 
     $("receipt").classList.remove("hidden");
+    $("receipt").scrollIntoView({ behavior: "smooth" });
 }
 
 /* ========= DOWNLOAD JPG ========= */
@@ -52,13 +52,13 @@ function generateAndUploadJPG() {
         return;
     }
 
-    html2canvas(receipt).then(canvas => {
+    html2canvas(receipt, { scale: 2, useCORS: true, backgroundColor: "#ffffff" }).then(canvas => {
         // ---------- 1) LOCAL DOWNLOAD ----------
         const fileName =
             document.getElementById("studentname").value + "_receipt.jpg";
 
         const downloadLink = document.createElement("a");
-        downloadLink.href = canvas.toDataURL("image/jpeg", 0.9);
+        downloadLink.href = canvas.toDataURL("image/jpeg", 0.92);
         downloadLink.download = fileName;
         downloadLink.click();
 
@@ -94,20 +94,6 @@ function generateAndUploadJPG() {
 }
 
 
-/* ========= PRINT ========= */
-
-/* 
-function printReceipt() {
-    let receipt = $("receipt");
-    if (receipt.classList.contains("hidden"))
-        return alert("Generate first");
-
-    let w = window.open("");
-    w.document.write(receipt.outerHTML);
-    w.print();
-    w.close();
-}
-*/
 /* ========= HISTORY (READ ONLY) ========= */
 
 let fullHistory = [];
@@ -116,19 +102,16 @@ const PAGE_SIZE = 5;
 
 async function openHistory() {
     const currentYear = new Date().getFullYear();
-    const lastYear = (new Date().getFullYear()) -1;
+    const lastYear = (new Date().getFullYear()) - 1;
     const panel = document.getElementById("historyPanel");
 
     panel.innerHTML = "Loading...";
     panel.style.display = "block";
 
-    //const res = await fetch(
-        //`https://bombay-classes-api.ahmedgaziyani.workers.dev/history/${year}`
-    //);
     const [currentRes, lastRes] = await Promise.all([
-    fetch(`https://bombay-classes-api.ahmedgaziyani.workers.dev/history/${currentYear}`),
-    fetch(`https://bombay-classes-api.ahmedgaziyani.workers.dev/history/${lastYear}`)
-     ]);
+        fetch(`https://bombay-classes-api.ahmedgaziyani.workers.dev/history/${currentYear}`),
+        fetch(`https://bombay-classes-api.ahmedgaziyani.workers.dev/history/${lastYear}`)
+    ]);
     const currentData = await currentRes.json();
     const lastData = await lastRes.json();
     const combinedData = [...lastData, ...currentData];
@@ -145,7 +128,8 @@ function renderHistory() {
     const panel = document.getElementById("historyPanel");
 
     let html = `
-    <table border="1" width="100%" cellspacing="0" cellpadding="6">
+    <div class="table-responsive">
+    <table>
       <tr>
         <th>#</th>
         <th>Student</th>
@@ -165,28 +149,25 @@ function renderHistory() {
         <td>${x.student}</td>
         <td>₹${x.amount}</td>
         <td>${x.date}</td>
-        <td>
-          <a href="https://bombay-classes-api.ahmedgaziyani.workers.dev/image/${x.id}"
-             <td class="icon-col">
-                <svg class="folder-icon" xmlns="http://www.w3.org/2000/svg"
-                    width="20" height="20" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 7h5l2 3h11v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
-                </svg>
-            </td>
+        <td class="icon-col">
+          <a href="https://bombay-classes-api.ahmedgaziyani.workers.dev/image/${x.id}" target="_blank">
+            <svg class="folder-icon" xmlns="http://www.w3.org/2000/svg"
+                width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7h5l2 3h11v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+            </svg>
+          </a>
         </td>
       </tr>
     `;
     });
 
-    html += "</table>";
+    html += "</table></div>";
 
     if (historyIndex < fullHistory.length) {
         html += `
-      <button onclick="renderHistory()"
-        style="margin-top:10px;width:100%;padding:10px;
-        background:#111;color:#fff;border:none;border-radius:8px;">
+      <button onclick="renderHistory()" class="btn-primary" style="margin-top:12px;width:100%;">
         Show More
       </button>
     `;
@@ -194,6 +175,7 @@ function renderHistory() {
 
     panel.innerHTML = html;
 }
+
 //================ AUTOCOMPLETE STUDENT NAME ========== //
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -207,16 +189,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const stdInput = document.getElementById("standard");
   const suggestionsBox = document.getElementById("studentSuggestions");
 
-  // ✅ 1️⃣ selectStudent pehle define
   function selectStudent(student) {
-  studentNameInput.value = student.name;
-  stdInput.value = student.std;
-  selectedStudentId = student.id;
+    studentNameInput.value = student.name;
+    stdInput.value = student.std;
+    selectedStudentId = student.id;
 
-  suggestionsBox.innerHTML = "";
-  suggestionsBox.style.display = "none";
-}
-
+    suggestionsBox.innerHTML = "";
+    suggestionsBox.style.display = "none";
+  }
 
   // load students
   fetch(STUDENT_API)
@@ -227,34 +207,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   // input autocomplete
-studentNameInput.addEventListener("input", () => {
-  const value = studentNameInput.value.toLowerCase();
-  suggestionsBox.innerHTML = "";
-  activeIndex = -1;
+  studentNameInput.addEventListener("input", () => {
+    const value = studentNameInput.value.toLowerCase();
+    suggestionsBox.innerHTML = "";
+    activeIndex = -1;
 
-  if (!value) {
-    suggestionsBox.style.display = "none";
-    return;
-  }
+    if (!value) {
+      suggestionsBox.style.display = "none";
+      return;
+    }
 
-  currentMatches = students.filter(s =>
-    s.name.toLowerCase().includes(value)
-  );
+    currentMatches = students.filter(s =>
+      s.name.toLowerCase().includes(value)
+    );
 
-  if (!currentMatches.length) {
-    suggestionsBox.style.display = "none";
-    return;
-  }
+    if (!currentMatches.length) {
+      suggestionsBox.style.display = "none";
+      return;
+    }
 
-  suggestionsBox.style.display = "block";
+    suggestionsBox.style.display = "block";
 
-  currentMatches.forEach(student => {
-    const div = document.createElement("div");
-    div.textContent = `${student.name} — ${student.std}`;
-    div.onmousedown = () => selectStudent(student);
-    suggestionsBox.appendChild(div);
+    currentMatches.forEach(student => {
+      const div = document.createElement("div");
+      div.textContent = `${student.name} — ${student.std}`;
+      div.onmousedown = () => selectStudent(student);
+      suggestionsBox.appendChild(div);
+    });
   });
-});
 
   // keyboard support
   studentNameInput.addEventListener("keydown", (e) => {
@@ -287,8 +267,6 @@ studentNameInput.addEventListener("input", () => {
 
 });
 
-
-
 document.addEventListener("DOMContentLoaded", () => {
   const receivedByInput = document.getElementById("receivedby");
 
@@ -303,4 +281,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-
