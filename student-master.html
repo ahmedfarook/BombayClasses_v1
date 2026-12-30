@@ -1,118 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-<script src="student-master.js"></script>
 <head>
   <meta charset="UTF-8" />
-  <title>Student Master</title>
-  <style>
-    
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f4f8;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 700px;
-      margin: auto;
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    }
-
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      margin-top: 15px;
-      font-weight: bold;
-    }
-
-    input, select, button {
-      width: 100%;
-      padding: 10px;
-      margin-top: 5px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-    }
-
-    button {
-      background: #2563eb;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 20px;
-    }
-
-    button:hover {
-      background: #1e4fd8;
-    }
-
-    table {
-      width: 100%;
-      margin-top: 30px;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      border: 1px solid #ddd;
-      padding: 10px;
-      text-align: left;
-    }
-
-    th {
-      background: #f0f0f0;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Master - Bombay Coaching Classes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="student-master.js" defer></script>
 </head>
 <body>
 
+  <div class="top-bar">
+    <a href="index.html" class="nav-btn">&larr; Back to Fees Receipt</a>
+  </div>
+
   <div class="container">
-    <h2>Student Master</h2>
+    <div class="brand-header">
+      <img src="logo.png" alt="Bombay Coaching Classes" class="main-logo">
+    </div>
+    <hr class="divider">
 
-    <!-- Student Entry Form -->
-    <label>Student Name</label>
-    <input type="text" id="name" placeholder="Enter student name" />
+    <h2 class="section-title">Student Master</h2>
 
-    <label>Standard (STD)</label>
-    <select id="std">
-      <option value="">Select STD</option>
-      <option>1</option>
-      <option>2</option>
-      <option>3</option>
-      <option>4</option>
-      <option>5</option>
-      <option>6</option>
-      <option>7</option>
-      <option>8</option>
-      <option>9</option>
-      <option>10</option>
-      <option>11</option>
-      <option>12</option>
-      <option>13</option>
-      <option>14</option>
-      <option>15</option>
-    </select>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Student Name</label>
+        <input type="text" id="name" placeholder="Enter student name" />
+      </div>
 
-    <button id="addStudentBtn">Add Student</button>
+      <div class="form-group">
+        <label for="std">Standard (STD)</label>
+        <select id="std">
+          <option value="">Select STD</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+          <option>11</option>
+          <option>12</option>
+          <option>13</option>
+          <option>14</option>
+          <option>15</option>
+        </select>
+      </div>
+    </div>
 
-    <!-- Student List -->
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>STD</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="studentList">
-        <!-- rows will come later -->
-      </tbody>
-    </table>
+    <div class="btn-row" style="margin-bottom: 24px;">
+      <button id="addStudentBtn" class="btn-primary">Add Student</button>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>STD</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentList">
+          <!-- rows will come later -->
+        </tbody>
+      </table>
+    </div>
   </div>
 
 </body>
